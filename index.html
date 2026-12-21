@@ -104,6 +104,16 @@
 .form-kakao{margin-top:16px;padding-top:16px;border-top:1px dashed #c8d3d8;text-align:center}
 .form-kakao p{margin:0 0 9px;color:#637279;font-size:13px}
 .form-kakao .btn{width:100%;font-weight:800}
+.sms-fallback{margin-top:14px;padding:16px;border:1px solid #c8d3d8;background:#f5f8f9;text-align:left}
+.sms-fallback[hidden]{display:none}
+.sms-fallback strong{display:block;margin-bottom:6px;color:#173d55;font-size:15px}
+.sms-fallback p{margin:0 0 10px;color:#4f6068;font-size:13px;line-height:1.6}
+.sms-preview{margin:0 0 12px;padding:11px 12px;background:#fff;border:1px solid #d5dde0;color:#24343c;font-family:inherit;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:keep-all}
+.sms-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sms-actions .btn{width:100%;font-size:14px;padding:11px 12px}
+.sms-fallback .sms-phone{margin:10px 0 0;font-size:14px;color:#173d55;font-weight:700}
+.sms-fallback .sms-phone a{text-decoration:underline}
+.sms-fallback .sms-status{margin:8px 0 0;font-size:13px;color:#376740;font-weight:700}
 @media(max-width:980px){
   .region-grid{grid-template-columns:repeat(3,1fr)}
   .region-services{grid-template-columns:1fr}
@@ -115,6 +125,7 @@
   .region-cta{flex-direction:column;align-items:stretch}
   .region-cta .contact-buttons{justify-content:flex-start}
   .quote-copy .contact-buttons .btn.kakao{font-size:15px;padding:12px 16px}
+  .sms-actions{grid-template-columns:1fr}
   .promo-stat b{font-size:21px}
   .promo-kicker{font-size:17px}
   .promo-condition,.promo-sub{font-size:13px}
@@ -647,7 +658,7 @@
       <div class="quote-copy">
         <h2>신차 견적 및 구매 상담</h2>
         <p>전화·문자·카카오톡으로 편하게 문의해 주세요. 거주 지역과 관심 차종, 구매 방식을 알려주시면 12월 프로모션을 반영한 맞춤 견적과 예상 출고 일정을 안내해 드려요.</p>
-        <p>견적만 비교해 보셔도 괜찮아요. 방문 상담과 비대면 상담 모두 가능해요.</p>
+        <p>견적만 비교해 보셔도 괜찮아요. 방문 상담과 비대면 상담 모두 가능해요. 구미·대구·경북 외 전 지역도 상담·출고 가능해요.</p>
         <a class="phone" href="tel:01039628008">010-3962-8008</a>
         <div class="contact-buttons">
           <a class="btn" href="tel:01039628008">전화 상담</a>
@@ -710,7 +721,7 @@
               <option>안동</option>
               <option>칠곡</option>
               <option>기타 경북</option>
-              <option>기타 지역</option>
+              <option>기타 지역(전국 전지역 가능)</option>
             </select>
           </div>
           <div class="field">
@@ -739,6 +750,17 @@
         <button class="btn" type="submit">문자 앱으로 문의하기</button>
         <p class="help">누르면 문자 앱이 열려요. 내용을 확인하고 직접 문자 전송을 눌러야 상담 문의가 전달돼요. 홈페이지에는 정보가 저장되지 않아요.</p>
         <p class="feedback" id="feedback" aria-live="polite"></p>
+        <div class="sms-fallback" id="sms-fallback" hidden>
+          <strong>PC에서는 문자 앱이 열리지 않아요</strong>
+          <p>아래 문의 내용이 클립보드에 복사되었습니다. <b>카카오톡으로 바로 붙여넣기 상담</b> 버튼을 눌러 열린 채팅창에 붙여넣기(Ctrl+V) 하시거나, 휴대폰으로 문자·전화를 보내주세요.</p>
+          <pre class="sms-preview" id="sms-preview" tabindex="0"></pre>
+          <div class="sms-actions">
+            <button class="btn" type="button" id="copy-again">문의 내용 다시 복사</button>
+            <a class="btn kakao" href="https://open.kakao.com/o/s25ZG91i" target="_blank" rel="noopener noreferrer">카카오톡으로 바로 붙여넣기 상담</a>
+          </div>
+          <p class="sms-phone">문자/전화: <a href="tel:01039628008">010-3962-8008</a></p>
+          <p class="sms-status" id="sms-status" aria-live="polite"></p>
+        </div>
         <div class="form-kakao">
           <p>문자보다 빠른 답변을 원하시면</p>
           <a class="btn kakao" href="https://open.kakao.com/o/s25ZG91i" target="_blank" rel="noopener noreferrer">카카오톡으로 바로 상담하기</a>
@@ -824,12 +846,78 @@ document.querySelectorAll('.choose').forEach(b => b.addEventListener('click', ()
   document.getElementById('quote').scrollIntoView({behavior: 'smooth'});
 }));
 
-document.getElementById('quote-form').addEventListener('submit', e => {
+const quoteForm = document.getElementById('quote-form');
+const feedback = document.getElementById('feedback');
+const smsFallback = document.getElementById('sms-fallback');
+const smsPreview = document.getElementById('sms-preview');
+const smsStatus = document.getElementById('sms-status');
+const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+function legacyCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+  ta.remove();
+  return ok;
+}
+
+function copyToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy(text));
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+
+if (!isMobile) {
+  const submitBtn = quoteForm.querySelector('button[type="submit"]');
+  if (submitBtn) submitBtn.textContent = '문의 내용 복사해서 상담하기';
+  const help = quoteForm.querySelector('.help');
+  if (help) help.textContent = '누르면 문의 내용이 클립보드에 복사돼요. 카카오톡 채팅창이나 문자에 붙여넣어 보내주세요. 홈페이지에는 정보가 저장되지 않아요.';
+}
+
+quoteForm.addEventListener('submit', e => {
   e.preventDefault();
   const val = id => document.getElementById(id).value.trim();
   const msg = '안녕하세요, 이동현 카마스터님. 홈페이지에서 신차 상담 문의드립니다.\n\n관심 차종: ' + val('model') + '\n거주 지역: ' + val('area') + '\n구매 방식: ' + val('purchase') + '\n구매 시기: ' + val('timing') + (val('message') ? '\n추가 문의: ' + val('message') : '');
-  document.getElementById('feedback').textContent = '문자 앱에서 내용을 확인하신 후 전송해 주세요. 아직 문의가 전송된 것은 아닙니다.';
-  location.href = 'sms:01039628008' + (/iPad|iPhone|iPod/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(msg);
+
+  if (isMobile) {
+    feedback.textContent = '문자 앱에서 내용을 확인하신 후 전송해 주세요. 아직 문의가 전송된 것은 아닙니다.';
+    copyToClipboard(msg).then(copied => {
+      feedback.textContent = copied
+        ? '문자 앱에서 내용을 확인하신 후 전송해 주세요. 아직 문의가 전송된 것은 아닙니다. 문의 내용이 클립보드에도 복사되었어요.'
+        : '문자 앱에서 내용을 확인하신 후 전송해 주세요. 아직 문의가 전송된 것은 아닙니다. 문자 앱이 열리지 않으면 010-3962-8008로 보내주세요.';
+    });
+    location.href = 'sms:01039628008' + (/iPad|iPhone|iPod/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(msg);
+    return;
+  }
+
+  smsPreview.textContent = msg;
+  smsFallback.hidden = false;
+  feedback.textContent = 'PC에서는 문자 앱이 자동으로 열리지 않아요. 문의 내용을 복사했으니 카카오톡이나 문자로 보내주세요.';
+  smsStatus.textContent = '복사 중...';
+  copyToClipboard(msg).then(copied => {
+    smsStatus.textContent = copied
+      ? '복사되었습니다! 카카오톡 상담 버튼을 눌러 열린 채팅창에 붙여넣기(Ctrl+V) 해 주세요.'
+      : '자동 복사가 되지 않았어요. [문의 내용 다시 복사] 버튼을 누르거나 위 내용을 직접 선택해 복사해 주세요.';
+    feedback.textContent = copied
+      ? 'PC에서는 문자 앱이 열리지 않아 문의 내용을 클립보드에 복사했어요. 카카오톡으로 바로 붙여넣기 상담을 눌러 전송해 주세요.'
+      : 'PC에서는 문자 앱이 열리지 않아요. 아래 [문의 내용 다시 복사] 버튼을 눌러 복사한 뒤 카카오톡·문자로 보내주세요.';
+  });
+  smsFallback.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+});
+
+document.getElementById('copy-again').addEventListener('click', () => {
+  copyToClipboard(smsPreview.textContent).then(copied => {
+    smsStatus.textContent = copied ? '복사되었습니다!' : '복사에 실패했어요. 위 문의 내용을 길게 눌러 직접 복사해 주세요.';
+  });
 });
 </script>
 </body>

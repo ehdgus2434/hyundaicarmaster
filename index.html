@@ -347,7 +347,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
 .service-num{flex:0 0 auto;font-family:var(--serif);font-size:12.5px;color:var(--bronze);padding-top:3px;letter-spacing:.06em}
 .service-item h3{margin:0 0 5px;font-size:15px;font-weight:500;letter-spacing:-.03em}
 .service-item p{margin:0;font-size:13px;line-height:1.7;color:var(--stone);font-weight:350}
-.region-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:44px;padding:30px 32px;border:1px solid rgba(198,151,73,.34);background:var(--bg-soft)}
+.region-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:44px;padding:30px 32px;border:1px solid rgba(198,151,73,.34);background:var(--bg-elev)}
 .region-cta p{margin:0;font-size:15px;font-weight:400;line-height:1.65;color:var(--ivory-dim)}
 .region-cta .btns{display:flex;gap:10px;flex-shrink:0}
 
@@ -661,11 +661,11 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
       <span>구미·대구·경북 신차 · 현대캐피탈 금융</span>
     </a>
     <nav class="nav" aria-label="주 메뉴">
+      <a href="#about">카마스터</a>
       <a href="#models">라인업</a>
       <a href="#programs">구매·금융</a>
-      <a href="#delivery">출고 아카이브</a>
+      <a href="#delivery">출고 기록</a>
       <a href="#film">쇼룸 필름</a>
-      <a href="#about">카마스터</a>
     </nav>
     <div class="head-right">
       <a class="head-tel" href="tel:01039628008">010-3962-8008</a>
@@ -675,6 +675,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
 </header>
 
 <main id="home">
+
 
   <!-- ── HERO ── -->
   <section class="hero" aria-label="현대자동차 이동현 카마스터 소개">
@@ -695,7 +696,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
       <h1>좋은 차는,<br>사는 방식부터 <em>다릅니다.</em></h1>
       <p class="hero-sub">현금·할부부터 현대캐피탈 장기렌트·리스까지. 차종 선택부터 조건 설계, 신차 검수·출고까지 이동현 카마스터가 처음부터 끝까지 함께합니다.</p>
       <div class="hero-cta">
-        <a class="btn bronze" href="#programs">구매·금융 프로그램 보기</a>
+        <a class="btn bronze" href="#models">신차 라인업 보기</a>
         <a class="btn outline" href="#quote">1:1 상담하기</a>
       </div>
     </div>
@@ -710,27 +711,30 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
     <span class="hero-scroll" aria-hidden="true">SCROLL</span>
   </section>
 
-  <!-- ── 3대 구매 방식 ── -->
-  <section class="methods" aria-label="구매 방식 바로가기">
-    <div class="shell methods-grid">
-      <button class="method" type="button" data-open-program="newcar">
-        <span class="method-num">01</span>
-        <span class="method-title">신차 구매 · 무이자 할부</span>
-        <p>현금 · 할부 · 2026년 12월 공식 무이자 조건</p>
-        <span class="method-go">12월 조건 보기 <span aria-hidden="true">→</span></span>
-      </button>
-      <button class="method" type="button" data-open-program="rent">
-        <span class="method-num">02</span>
-        <span class="method-title">현대캐피탈 장기렌트</span>
-        <p>차량·보험·자동차세를 하나의 월 납입금으로</p>
-        <span class="method-go">프로그램 보기 <span aria-hidden="true">→</span></span>
-      </button>
-      <button class="method" type="button" data-open-program="lease">
-        <span class="method-num">03</span>
-        <span class="method-title">현대캐피탈 리스</span>
-        <p>잔존가치로 설계하는 월 부담, 만기 인수·반납·연장</p>
-        <span class="method-go">프로그램 보기 <span aria-hidden="true">→</span></span>
-      </button>
+  <!-- ── ABOUT ── -->
+  <section class="section section--soft" id="about">
+    <div class="shell about-layout">
+      <div class="about-portrait reveal">
+        <img src="assets/donghyun.webp" alt="현대자동차 이동현 카마스터" width="1086" height="1448" loading="lazy">
+      </div>
+      <div class="about-copy reveal reveal-d1">
+        <p class="eyebrow">Carmaster</p>
+        <p class="sign">Hyundai Motor · Mobile 010-3962-8008</p>
+        <h2>현대자동차<br>이동현 카마스터</h2>
+        <p>안녕하세요, 현대자동차 이동현 카마스터입니다. 아직 고민 중이셔도 괜찮아요. 구미·대구·경북 어디든 전화·카톡·방문으로 편하게 상담해 드릴게요.</p>
+        <p>신차 현금·할부는 물론 현대캐피탈 장기렌트·리스까지 한 사람이 끝까지 안내합니다. 견적만 비교해 보셔도 괜찮아요.</p>
+        <ul class="about-facts">
+          <li><b>구미·대구·경북 전역</b>방문 · 비대면 상담</li>
+          <li><b>현대캐피탈 금융</b>장기렌트 · 리스</li>
+          <li><b>1:1 전담</b>견적부터 검수·출고까지</li>
+        </ul>
+        <div class="about-contact">
+          <a class="phone" href="tel:01039628008">010-3962-8008</a>
+          <a class="btn bronze" href="tel:01039628008">전화 상담</a>
+          <a class="btn outline" href="sms:01039628008">문자</a>
+          <a class="btn kakao" href="https://open.kakao.com/o/s25ZG91i" target="_blank" rel="noopener noreferrer">카카오톡</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -755,8 +759,21 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
       </div>
 
       <div class="models-grid">
-        <!-- SUV -->
+        <!-- 핵심 신차 우선 -->
         <article class="model-card reveal" data-cat="SUV">
+          <div class="model-media">
+            <img src="assets/new-santafe-01.jpg" alt="더 뉴 싼타페" width="1100" height="687" loading="lazy">
+            <span class="model-tag">NEW</span>
+          </div>
+          <div class="model-body">
+            <h3>더 뉴 싼타페</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>신형 · 12월 계약 시작</span><span class="ask">가격 · 출고 상담</span></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="더 뉴 싼타페">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="model-card reveal reveal-d1" data-cat="SUV">
           <div class="model-media">
             <img src="assets/santafe.jpg" alt="싼타페 MX5" width="1100" height="687" loading="lazy">
             <span class="model-tag featured">12월 무이자</span>
@@ -770,33 +787,34 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
             <button class="model-link choose" type="button" data-model="싼타페 MX5">견적 문의 <span aria-hidden="true">→</span></button>
           </div>
         </article>
+        <article class="model-card reveal reveal-d2" data-cat="승용">
+          <div class="model-media">
+            <img src="assets/grandeur-01.jpg" alt="더 뉴 그랜저" width="1100" height="687" loading="lazy">
+            <span class="model-tag featured">12월 무이자</span>
+          </div>
+          <div class="model-body">
+            <h3>더 뉴 그랜저</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>기본 모델</span><b>4,245<small>만원~</small></b></div>
+              <div class="model-price"><span>하이브리드</span><b>4,833<small>만원~</small></b></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="더 뉴 그랜저">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="model-card reveal" data-cat="제네시스">
+          <div class="model-media">
+            <img src="assets/genesis-g80.jpg" alt="제네시스 G80" width="1100" height="687" loading="lazy">
+            <span class="model-tag">Genesis</span>
+          </div>
+          <div class="model-body">
+            <h3>제네시스 G80</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>프리미엄 세단</span><span class="ask">가격 · 출고 상담</span></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="제네시스 G80">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
         <article class="model-card reveal reveal-d1" data-cat="SUV">
-          <div class="model-media">
-            <img src="assets/new-santafe-01.jpg" alt="더 뉴 싼타페" width="1100" height="687" loading="lazy">
-            <span class="model-tag">NEW</span>
-          </div>
-          <div class="model-body">
-            <h3>더 뉴 싼타페</h3>
-            <div class="model-prices">
-              <div class="model-price"><span>신형 · 12월 계약 시작</span><span class="ask">가격 · 출고 상담</span></div>
-            </div>
-            <button class="model-link choose" type="button" data-model="더 뉴 싼타페">견적 문의 <span aria-hidden="true">→</span></button>
-          </div>
-        </article>
-        <article class="model-card reveal reveal-d2" data-cat="SUV">
-          <div class="model-media">
-            <img src="assets/tucson-01.jpg" alt="디 올 뉴 투싼" width="1100" height="687" loading="lazy">
-          </div>
-          <div class="model-body">
-            <h3>디 올 뉴 투싼</h3>
-            <div class="model-prices">
-              <div class="model-price"><span>기본 모델</span><b>3,140<small>만원~</small></b></div>
-              <div class="model-price"><span>하이브리드</span><b>3,615<small>만원~</small></b></div>
-            </div>
-            <button class="model-link choose" type="button" data-model="디 올 뉴 투싼">견적 문의 <span aria-hidden="true">→</span></button>
-          </div>
-        </article>
-        <article class="model-card reveal" data-cat="SUV">
           <div class="model-media">
             <img src="assets/palisade-01.jpg" alt="팰리세이드" width="1100" height="687" loading="lazy">
           </div>
@@ -807,6 +825,32 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
               <div class="model-price"><span>하이브리드</span><b>5,077<small>만원~</small></b></div>
             </div>
             <button class="model-link choose" type="button" data-model="팰리세이드">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="model-card reveal reveal-d2" data-cat="제네시스">
+          <div class="model-media">
+            <img src="assets/genesis-gv80.jpg" alt="제네시스 GV80" width="1100" height="687" loading="lazy">
+            <span class="model-tag">Genesis</span>
+          </div>
+          <div class="model-body">
+            <h3>제네시스 GV80</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>프리미엄 SUV</span><span class="ask">가격 · 출고 상담</span></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="제네시스 GV80">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="model-card reveal" data-cat="SUV">
+          <div class="model-media">
+            <img src="assets/tucson-01.jpg" alt="디 올 뉴 투싼" width="1100" height="687" loading="lazy">
+          </div>
+          <div class="model-body">
+            <h3>디 올 뉴 투싼</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>기본 모델</span><b>3,140<small>만원~</small></b></div>
+              <div class="model-price"><span>하이브리드</span><b>3,615<small>만원~</small></b></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="디 올 뉴 투싼">견적 문의 <span aria-hidden="true">→</span></button>
           </div>
         </article>
         <article class="model-card reveal reveal-d1" data-cat="SUV">
@@ -834,23 +878,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
             <button class="model-link choose" type="button" data-model="베뉴">견적 문의 <span aria-hidden="true">→</span></button>
           </div>
         </article>
-
-        <!-- 승용 -->
         <article class="model-card reveal" data-cat="승용">
-          <div class="model-media">
-            <img src="assets/grandeur-01.jpg" alt="더 뉴 그랜저" width="1100" height="687" loading="lazy">
-            <span class="model-tag featured">12월 무이자</span>
-          </div>
-          <div class="model-body">
-            <h3>더 뉴 그랜저</h3>
-            <div class="model-prices">
-              <div class="model-price"><span>기본 모델</span><b>4,245<small>만원~</small></b></div>
-              <div class="model-price"><span>하이브리드</span><b>4,833<small>만원~</small></b></div>
-            </div>
-            <button class="model-link choose" type="button" data-model="더 뉴 그랜저">견적 문의 <span aria-hidden="true">→</span></button>
-          </div>
-        </article>
-        <article class="model-card reveal reveal-d1" data-cat="승용">
           <div class="model-media">
             <img src="assets/sonata-01.jpg" alt="쏘나타 디 엣지" width="1100" height="687" loading="lazy">
           </div>
@@ -863,7 +891,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
             <button class="model-link choose" type="button" data-model="쏘나타 디 엣지">견적 문의 <span aria-hidden="true">→</span></button>
           </div>
         </article>
-        <article class="model-card reveal reveal-d2" data-cat="승용">
+        <article class="model-card reveal reveal-d1" data-cat="승용">
           <div class="model-media">
             <img src="assets/avante-01.jpg" alt="디 올 뉴 아반떼" width="1100" height="687" loading="lazy">
             <span class="model-tag featured">월 14만원~</span>
@@ -877,9 +905,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
             <button class="model-link choose" type="button" data-model="디 올 뉴 아반떼">견적 문의 <span aria-hidden="true">→</span></button>
           </div>
         </article>
-
-        <!-- 전기·수소차 -->
-        <article class="model-card reveal" data-cat="전기·수소차">
+        <article class="model-card reveal reveal-d2" data-cat="전기·수소차">
           <div class="model-media">
             <img src="assets/ioniq5-01.jpg" alt="아이오닉 5" width="1100" height="687" loading="lazy">
           </div>
@@ -891,7 +917,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
             <button class="model-link choose" type="button" data-model="아이오닉 5">견적 문의 <span aria-hidden="true">→</span></button>
           </div>
         </article>
-        <article class="model-card reveal reveal-d1" data-cat="전기·수소차">
+        <article class="model-card reveal" data-cat="전기·수소차">
           <div class="model-media">
             <img src="assets/ioniq6-01.jpg" alt="더 뉴 아이오닉 6" width="1100" height="687" loading="lazy">
           </div>
@@ -903,7 +929,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
             <button class="model-link choose" type="button" data-model="더 뉴 아이오닉 6">견적 문의 <span aria-hidden="true">→</span></button>
           </div>
         </article>
-        <article class="model-card reveal reveal-d2" data-cat="전기·수소차">
+        <article class="model-card reveal reveal-d1" data-cat="전기·수소차">
           <div class="model-media">
             <img src="assets/ioniq9-01.jpg" alt="아이오닉 9" width="1100" height="687" loading="lazy">
           </div>
@@ -915,7 +941,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
             <button class="model-link choose" type="button" data-model="아이오닉 9">견적 문의 <span aria-hidden="true">→</span></button>
           </div>
         </article>
-        <article class="model-card reveal" data-cat="전기·수소차">
+        <article class="model-card reveal reveal-d2" data-cat="전기·수소차">
           <div class="model-media">
             <img src="assets/nexo-01.jpg" alt="넥쏘" width="1100" height="687" loading="lazy">
           </div>
@@ -927,9 +953,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
             <button class="model-link choose" type="button" data-model="넥쏘">견적 문의 <span aria-hidden="true">→</span></button>
           </div>
         </article>
-
-        <!-- 상용·MPV -->
-        <article class="model-card reveal reveal-d1" data-cat="상용·MPV">
+        <article class="model-card reveal" data-cat="상용·MPV">
           <div class="model-media">
             <img src="assets/staria-01.jpg" alt="더 뉴 스타리아" width="1100" height="687" loading="lazy">
           </div>
@@ -942,7 +966,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
             <button class="model-link choose" type="button" data-model="더 뉴 스타리아">견적 문의 <span aria-hidden="true">→</span></button>
           </div>
         </article>
-        <article class="model-card reveal reveal-d2" data-cat="상용·MPV">
+        <article class="model-card reveal reveal-d1" data-cat="상용·MPV">
           <div class="model-media">
             <img src="assets/porter2-01.jpg" alt="포터 II" width="1100" height="687" loading="lazy">
             <span class="model-tag featured">12월 무이자</span>
@@ -955,7 +979,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
             <button class="model-link choose" type="button" data-model="포터 II">견적 문의 <span aria-hidden="true">→</span></button>
           </div>
         </article>
-        <article class="model-card reveal" data-cat="상용·MPV">
+        <article class="model-card reveal reveal-d2" data-cat="상용·MPV">
           <div class="model-media">
             <img src="assets/st1-01.jpg" alt="ST1" width="1100" height="687" loading="lazy">
           </div>
@@ -967,37 +991,33 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
             <button class="model-link choose" type="button" data-model="ST1">견적 문의 <span aria-hidden="true">→</span></button>
           </div>
         </article>
-
-        <!-- 제네시스 -->
-        <article class="model-card reveal" data-cat="제네시스">
-          <div class="model-media">
-            <img src="assets/genesis-g80.jpg" alt="제네시스 G80" width="1100" height="687" loading="lazy">
-            <span class="model-tag">Genesis</span>
-          </div>
-          <div class="model-body">
-            <h3>제네시스 G80</h3>
-            <div class="model-prices">
-              <div class="model-price"><span>프리미엄 세단</span><span class="ask">가격 · 출고 상담</span></div>
-            </div>
-            <button class="model-link choose" type="button" data-model="제네시스 G80">견적 문의 <span aria-hidden="true">→</span></button>
-          </div>
-        </article>
-        <article class="model-card reveal reveal-d1" data-cat="제네시스">
-          <div class="model-media">
-            <img src="assets/genesis-gv80.jpg" alt="제네시스 GV80" width="1100" height="687" loading="lazy">
-            <span class="model-tag">Genesis</span>
-          </div>
-          <div class="model-body">
-            <h3>제네시스 GV80</h3>
-            <div class="model-prices">
-              <div class="model-price"><span>프리미엄 SUV</span><span class="ask">가격 · 출고 상담</span></div>
-            </div>
-            <button class="model-link choose" type="button" data-model="제네시스 GV80">견적 문의 <span aria-hidden="true">→</span></button>
-          </div>
-        </article>
       </div>
 
       <p class="price-foot">가격과 차량 사진은 <a href="https://www.hyundai.com/kr/ko/e/all-vehicles" target="_blank" rel="noopener noreferrer">현대자동차 공식 모델 안내</a>와 제네시스 공식 페이지 기준이에요. 표시 가격은 시작 가격이라 트림·옵션·세제 조건·보조금·구매 시점에 따라 달라질 수 있어요. 정확한 계약 가격은 상담 시 최신 가격표로 확인해 드려요. <a href="https://www.hyundai.com/kr/ko/e/vehicles/catalog-price-download" target="_blank" rel="noopener noreferrer">공식 가격표 보기</a></p>
+    </div>
+  </section>
+
+  <!-- ── 3대 구매 방식 ── -->
+  <section class="methods" aria-label="구매 방식 바로가기">
+    <div class="shell methods-grid">
+      <button class="method" type="button" data-open-program="newcar">
+        <span class="method-num">01</span>
+        <span class="method-title">신차 구매 · 무이자 할부</span>
+        <p>현금 · 할부 · 2026년 12월 공식 무이자 조건</p>
+        <span class="method-go">12월 조건 보기 <span aria-hidden="true">→</span></span>
+      </button>
+      <button class="method" type="button" data-open-program="rent">
+        <span class="method-num">02</span>
+        <span class="method-title">현대캐피탈 장기렌트</span>
+        <p>차량·보험·자동차세를 하나의 월 납입금으로</p>
+        <span class="method-go">프로그램 보기 <span aria-hidden="true">→</span></span>
+      </button>
+      <button class="method" type="button" data-open-program="lease">
+        <span class="method-num">03</span>
+        <span class="method-title">현대캐피탈 리스</span>
+        <p>잔존가치로 설계하는 월 부담, 만기 인수·반납·연장</p>
+        <span class="method-go">프로그램 보기 <span aria-hidden="true">→</span></span>
+      </button>
     </div>
   </section>
 
@@ -1451,35 +1471,8 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
     </div>
   </section>
 
-  <!-- ── ABOUT ── -->
-  <section class="section section--soft" id="about">
-    <div class="shell about-layout">
-      <div class="about-portrait reveal">
-        <img src="assets/donghyun.webp" alt="현대자동차 이동현 카마스터" width="1086" height="1448" loading="lazy">
-      </div>
-      <div class="about-copy reveal reveal-d1">
-        <p class="eyebrow">Carmaster</p>
-        <p class="sign">Hyundai Motor · Mobile 010-3962-8008</p>
-        <h2>현대자동차<br>이동현 카마스터</h2>
-        <p>안녕하세요, 현대자동차 이동현 카마스터입니다. 아직 고민 중이셔도 괜찮아요. 구미·대구·경북 어디든 전화·카톡·방문으로 편하게 상담해 드릴게요.</p>
-        <p>신차 현금·할부는 물론 현대캐피탈 장기렌트·리스까지 한 사람이 끝까지 안내합니다. 견적만 비교해 보셔도 괜찮아요.</p>
-        <ul class="about-facts">
-          <li><b>구미·대구·경북 전역</b>방문 · 비대면 상담</li>
-          <li><b>현대캐피탈 금융</b>장기렌트 · 리스</li>
-          <li><b>1:1 전담</b>견적부터 검수·출고까지</li>
-        </ul>
-        <div class="about-contact">
-          <a class="phone" href="tel:01039628008">010-3962-8008</a>
-          <a class="btn bronze" href="tel:01039628008">전화 상담</a>
-          <a class="btn outline" href="sms:01039628008">문자</a>
-          <a class="btn kakao" href="https://open.kakao.com/o/s25ZG91i" target="_blank" rel="noopener noreferrer">카카오톡</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ── REGION ── -->
-  <section class="section" id="region">
+  <section class="section section--soft" id="region">
     <div class="shell">
       <div class="sec-head reveal">
         <div>
@@ -1746,6 +1739,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
       </div>
     </div>
   </section>
+
 </main>
 
 <footer class="footer">
@@ -1767,9 +1761,11 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
       <div>
         <h4>Links</h4>
         <ul>
-          <li><a href="#models">차종 라인업</a></li>
-          <li><a href="#programs">구매·금융 프로그램</a></li>
-          <li><a href="#delivery">실제 출고 기록</a></li>
+          <li><a href="#about">카마스터</a></li>
+          <li><a href="#models">라인업</a></li>
+          <li><a href="#programs">구매·금융</a></li>
+          <li><a href="#delivery">출고 기록</a></li>
+          <li><a href="#film">쇼룸 필름</a></li>
           <li><a href="https://www.hyundai.com/kr/ko" target="_blank" rel="noopener noreferrer">현대자동차 공식 홈페이지</a></li>
         </ul>
       </div>

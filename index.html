@@ -178,6 +178,11 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
 .price-foot{margin:34px 0 0;font-size:12.5px;line-height:1.8;color:var(--stone-2)}
 .price-foot a{color:var(--stone);text-decoration:underline;text-underline-offset:3px}
 .price-foot a:hover{color:var(--bronze-soft)}
+.brand-head{display:flex;align-items:baseline;gap:18px;margin:0 0 30px;padding-bottom:18px;border-bottom:1px solid rgba(198,151,73,.42)}
+.brand-head--hyundai{margin-top:78px}
+.brand-eyebrow{margin:0;font-family:var(--serif);font-size:13px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--bronze);line-height:1}
+.brand-title{margin:0;font-size:clamp(22px,2.4vw,30px);font-weight:400;letter-spacing:-.04em;line-height:1.3;color:var(--ivory)}
+.brand-rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(198,151,73,.5),rgba(198,151,73,0))}
 
 /* ── programs ── */
 .prog-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -505,6 +510,10 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
   .section{padding:68px 0}
   h2.sec-title{font-size:29px}
   .eyebrow{font-size:10px;letter-spacing:.22em;margin-bottom:12px}
+  .brand-head{gap:12px;margin-bottom:20px;padding-bottom:13px}
+  .brand-head--hyundai{margin-top:50px}
+  .brand-eyebrow{font-size:11px;letter-spacing:.22em}
+  .brand-title{font-size:19px}
   .filter{margin-bottom:28px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-left:0}
   .filter::-webkit-scrollbar{display:none}
   .filter-btn{padding:13px 16px;font-size:13px;white-space:nowrap}
@@ -758,16 +767,192 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
         <p class="sec-desc">현대자동차·제네시스 공식 실차 사진과 <b>공식 시작 가격</b>입니다. 카드를 누르면 상담 폼의 관심 차종으로 바로 연결됩니다.</p>
       </div>
 
-      <div class="filter reveal" role="group" aria-label="차종 분류">
+      <!-- ── GENESIS ── -->
+      <div class="brand-head reveal">
+        <p class="brand-eyebrow">GENESIS</p>
+        <h3 class="brand-title">제네시스 라인업</h3>
+        <span class="brand-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="models-grid genesis-grid">
+        <article class="model-card reveal" data-cat="제네시스">
+          <div class="model-media">
+            <img src="assets/genesis-gv90.jpg" alt="제네시스 GV90" width="1100" height="687" loading="lazy">
+            <span class="model-tag featured">NEW</span>
+          </div>
+          <div class="model-body">
+            <h3>제네시스 GV90</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>GV90</span><b>13,950<small>만원~</small></b></div>
+              <div class="model-price"><span>GV90 네오룬</span><b>18,990<small>만원~</small></b></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="제네시스 GV90">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="model-card reveal reveal-d1" data-cat="제네시스">
+          <div class="model-media">
+            <img src="assets/genesis-g90.jpg" alt="제네시스 G90" width="1100" height="687" loading="lazy">
+          </div>
+          <div class="model-body">
+            <h3>제네시스 G90</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>기본 모델</span><b>9,748<small>만원~</small></b></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="제네시스 G90">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="model-card reveal reveal-d2" data-cat="제네시스">
+          <div class="model-media">
+            <img src="assets/genesis-g90-lwb.jpg" alt="제네시스 G90 롱휠베이스" width="1100" height="687" loading="lazy">
+          </div>
+          <div class="model-body">
+            <h3>제네시스 G90 롱휠베이스</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>롱휠베이스</span><b>16,769<small>만원~</small></b></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="제네시스 G90 롱휠베이스">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="model-card reveal" data-cat="제네시스">
+          <div class="model-media">
+            <img src="assets/genesis-g80.jpg" alt="제네시스 G80" width="1100" height="687" loading="lazy">
+          </div>
+          <div class="model-body">
+            <h3>제네시스 G80</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>가솔린</span><b>6,185<small>만원~</small></b></div>
+              <div class="model-price"><span>하이브리드</span><b>6,780<small>만원~</small></b></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="제네시스 G80">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="model-card reveal reveal-d1" data-cat="제네시스">
+          <div class="model-media">
+            <img src="assets/genesis-electrified-g80.jpg" alt="제네시스 일렉트리파이드 G80" width="1100" height="687" loading="lazy">
+          </div>
+          <div class="model-body">
+            <h3>제네시스 일렉트리파이드 G80</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>전기차</span><b>8,479<small>만원~</small></b></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="제네시스 일렉트리파이드 G80">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="model-card reveal reveal-d2" data-cat="제네시스">
+          <div class="model-media">
+            <img src="assets/genesis-gv80.jpg" alt="제네시스 GV80" width="1100" height="687" loading="lazy">
+          </div>
+          <div class="model-body">
+            <h3>제네시스 GV80</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>가솔린</span><b>6,985<small>만원~</small></b></div>
+              <div class="model-price"><span>하이브리드</span><b>7,680<small>만원~</small></b></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="제네시스 GV80">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="model-card reveal" data-cat="제네시스">
+          <div class="model-media">
+            <img src="assets/genesis-gv80-coupe.jpg" alt="제네시스 GV80 쿠페" width="1100" height="687" loading="lazy">
+          </div>
+          <div class="model-body">
+            <h3>제네시스 GV80 쿠페</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>기본 모델</span><b>8,270<small>만원~</small></b></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="제네시스 GV80 쿠페">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="model-card reveal reveal-d1" data-cat="제네시스">
+          <div class="model-media">
+            <img src="assets/genesis-gv70.jpg" alt="제네시스 GV70" width="1100" height="687" loading="lazy">
+          </div>
+          <div class="model-body">
+            <h3>제네시스 GV70</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>기본 모델</span><b>5,473<small>만원~</small></b></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="제네시스 GV70">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="model-card reveal reveal-d2" data-cat="제네시스">
+          <div class="model-media">
+            <img src="assets/genesis-electrified-gv70.jpg" alt="제네시스 일렉트리파이드 GV70" width="1100" height="687" loading="lazy">
+          </div>
+          <div class="model-body">
+            <h3>제네시스 일렉트리파이드 GV70</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>전기차</span><b>7,580<small>만원~</small></b></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="제네시스 일렉트리파이드 GV70">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="model-card reveal" data-cat="제네시스">
+          <div class="model-media">
+            <img src="assets/genesis-gv60.jpg" alt="제네시스 GV60" width="1100" height="687" loading="lazy">
+          </div>
+          <div class="model-body">
+            <h3>제네시스 GV60</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>전기차</span><b>6,490<small>만원~</small></b></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="제네시스 GV60">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="model-card reveal reveal-d1" data-cat="제네시스">
+          <div class="model-media">
+            <img src="assets/genesis-gv60-magma.jpg" alt="제네시스 GV60 마그마" width="1100" height="687" loading="lazy">
+          </div>
+          <div class="model-body">
+            <h3>제네시스 GV60 마그마</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>전기차</span><b>9,788<small>만원~</small></b></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="제네시스 GV60 마그마">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="model-card reveal reveal-d2" data-cat="제네시스">
+          <div class="model-media">
+            <img src="assets/genesis-g70.jpg" alt="제네시스 G70" width="1100" height="687" loading="lazy">
+          </div>
+          <div class="model-body">
+            <h3>제네시스 G70</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>기본 모델</span><b>4,550<small>만원~</small></b></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="제네시스 G70">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="model-card reveal" data-cat="제네시스">
+          <div class="model-media">
+            <img src="assets/genesis-g70-shooting-brake.jpg" alt="제네시스 G70 슈팅 브레이크" width="1100" height="687" loading="lazy">
+          </div>
+          <div class="model-body">
+            <h3>제네시스 G70 슈팅 브레이크</h3>
+            <div class="model-prices">
+              <div class="model-price"><span>기본 모델</span><b>4,748<small>만원~</small></b></div>
+            </div>
+            <button class="model-link choose" type="button" data-model="제네시스 G70 슈팅 브레이크">견적 문의 <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+      </div>
+
+      <!-- ── HYUNDAI ── -->
+      <div class="brand-head brand-head--hyundai reveal">
+        <p class="brand-eyebrow">HYUNDAI</p>
+        <h3 class="brand-title">현대자동차 라인업</h3>
+        <span class="brand-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="filter reveal" role="group" aria-label="현대자동차 차종 분류">
         <button class="filter-btn" type="button" data-filter="전체" aria-pressed="true">전체</button>
         <button class="filter-btn" type="button" data-filter="SUV" aria-pressed="false">SUV</button>
         <button class="filter-btn" type="button" data-filter="승용" aria-pressed="false">승용</button>
         <button class="filter-btn" type="button" data-filter="전기·수소차" aria-pressed="false">전기·수소차</button>
         <button class="filter-btn" type="button" data-filter="상용·MPV" aria-pressed="false">상용·MPV</button>
-        <button class="filter-btn" type="button" data-filter="제네시스" aria-pressed="false">제네시스</button>
       </div>
 
-      <div class="models-grid">
+      <div class="models-grid hyundai-grid">
         <!-- 핵심 신차 우선 -->
         <article class="model-card reveal" data-cat="SUV">
           <div class="model-media">
@@ -796,20 +981,6 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
             <button class="model-link choose" type="button" data-model="더 뉴 그랜저">견적 문의 <span aria-hidden="true">→</span></button>
           </div>
         </article>
-        <article class="model-card reveal" data-cat="제네시스">
-          <div class="model-media">
-            <img src="assets/genesis-g80.jpg" alt="제네시스 G80" width="1100" height="687" loading="lazy">
-            <span class="model-tag">Genesis</span>
-          </div>
-          <div class="model-body">
-            <h3>제네시스 G80</h3>
-            <div class="model-prices">
-              <div class="model-price"><span>기본 모델</span><b>6,185<small>만원~</small></b></div>
-              <div class="model-price"><span>하이브리드</span><b>6,780<small>만원~</small></b></div>
-            </div>
-            <button class="model-link choose" type="button" data-model="제네시스 G80">견적 문의 <span aria-hidden="true">→</span></button>
-          </div>
-        </article>
         <article class="model-card reveal reveal-d1" data-cat="SUV">
           <div class="model-media">
             <img src="assets/palisade-01.jpg" alt="팰리세이드" width="1100" height="687" loading="lazy">
@@ -821,19 +992,6 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
               <div class="model-price"><span>하이브리드</span><b>5,077<small>만원~</small></b></div>
             </div>
             <button class="model-link choose" type="button" data-model="팰리세이드">견적 문의 <span aria-hidden="true">→</span></button>
-          </div>
-        </article>
-        <article class="model-card reveal reveal-d2" data-cat="제네시스">
-          <div class="model-media">
-            <img src="assets/genesis-gv80.jpg" alt="제네시스 GV80" width="1100" height="687" loading="lazy">
-            <span class="model-tag">Genesis</span>
-          </div>
-          <div class="model-body">
-            <h3>제네시스 GV80</h3>
-            <div class="model-prices">
-              <div class="model-price"><span>프리미엄 SUV</span><b>6,985<small>만원~</small></b></div>
-            </div>
-            <button class="model-link choose" type="button" data-model="제네시스 GV80">견적 문의 <span aria-hidden="true">→</span></button>
           </div>
         </article>
         <article class="model-card reveal" data-cat="SUV">
@@ -1591,8 +1749,20 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
               <option>ST1</option>
             </optgroup>
             <optgroup label="제네시스">
+              <option>제네시스 GV90</option>
+              <option>제네시스 GV90 네오룬</option>
+              <option>제네시스 G90</option>
+              <option>제네시스 G90 롱휠베이스</option>
               <option>제네시스 G80</option>
+              <option>제네시스 일렉트리파이드 G80</option>
               <option>제네시스 GV80</option>
+              <option>제네시스 GV80 쿠페</option>
+              <option>제네시스 GV70</option>
+              <option>제네시스 일렉트리파이드 GV70</option>
+              <option>제네시스 GV60</option>
+              <option>제네시스 GV60 마그마</option>
+              <option>제네시스 G70</option>
+              <option>제네시스 G70 슈팅 브레이크</option>
             </optgroup>
             <option>기타 현대차</option>
             <option>아직 고민 중</option>
@@ -1873,7 +2043,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
 
   /* ── lineup filter ── */
   var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
-  var modelCards = Array.prototype.slice.call(document.querySelectorAll('.model-card'));
+  var modelCards = Array.prototype.slice.call(document.querySelectorAll('.hyundai-grid .model-card'));
   filterBtns.forEach(function(btn){
     btn.addEventListener('click', function(){
       var f = btn.getAttribute('data-filter');

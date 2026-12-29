@@ -91,8 +91,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible
 .btn.kakao{background:var(--kakao);color:#1B1700;border-color:var(--kakao)}
 .btn.kakao:hover{background:#F2D900;border-color:#F2D900}
 
-/* ── hero ── */
-.hero{position:relative;min-height:min(92svh,880px);height:min(92svh,880px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#0A0A0B}
+/* ── showroom banner ── */
+.hero{position:relative;min-height:620px;height:78vh;max-height:820px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#0A0A0B}
 .hero-slides{position:absolute;inset:0}
 .hero-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.4s ease}
 .hero-slide.is-active{opacity:1}
@@ -109,8 +109,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible
 .hero-content{position:relative;z-index:2;padding-bottom:118px;max-width:1240px}
 .hero-eyebrow{display:inline-flex;align-items:center;gap:14px;margin:0 0 26px;font-size:12px;letter-spacing:.24em;color:var(--bronze-soft);text-transform:uppercase}
 .hero-eyebrow::before{content:"";display:block;width:36px;height:1px;background:var(--bronze)}
-.hero h1{margin:0;font-size:clamp(38px,5.4vw,76px);font-weight:350;line-height:1.16;letter-spacing:-.055em}
-.hero h1 em{font-style:normal;color:var(--bronze-soft)}
+.hero h2{margin:0;font-size:clamp(30px,3.8vw,54px);font-weight:350;line-height:1.2;letter-spacing:-.055em}
+.hero h2 em{font-style:normal;color:var(--bronze-soft)}
 .hero-sub{max-width:560px;margin:26px 0 0;font-size:16.5px;line-height:1.75;color:var(--ivory-dim);font-weight:350}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .hero-foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 0 30px;width:min(1240px,calc(100% - 96px));margin:0 auto}
@@ -334,18 +334,26 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
 .process-step h3{margin:18px 0 0;font-size:19px;font-weight:500;letter-spacing:-.04em;line-height:1.35}
 .process-step p{margin:10px 0 0;font-size:13.5px;line-height:1.75;color:var(--stone);font-weight:350}
 
-/* ── about / profile ── */
-.about-layout{display:grid;grid-template-columns:340px 1fr;gap:70px;align-items:center}
-.about-portrait{position:relative}
+/* ── about hero (첫 화면) ── */
+.about-hero{position:relative;display:flex;align-items:center;min-height:min(94svh,920px);padding:124px 0 64px;background:var(--bg);overflow:hidden}
+.about-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(52% 64% at 24% 42%,rgba(198,151,73,.10),rgba(198,151,73,0) 70%);pointer-events:none}
+.about-layout{position:relative;display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-areas:"portrait head" "portrait copy";column-gap:72px;row-gap:26px;align-items:center}
+.about-portrait{grid-area:portrait;position:relative;align-self:center}
 .about-portrait::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid rgba(198,151,73,.4);pointer-events:none}
 .about-portrait img{display:block;position:relative;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 12%;filter:saturate(.9) contrast(1.02)}
-.about-copy .sign{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--bronze-soft);margin:0 0 14px}
-.about-copy h2{margin:0 0 20px;font-size:clamp(28px,3.2vw,42px);font-weight:400;line-height:1.25;letter-spacing:-.05em}
-.about-copy p{margin:0 0 14px;font-size:15px;line-height:1.85;color:var(--ivory-dim);font-weight:350;max-width:560px}
-.about-facts{list-style:none;margin:26px 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.about-facts li{padding:18px 18px 18px 0;font-size:13px;line-height:1.6;color:var(--stone);font-weight:350}
+.about-head{grid-area:head}
+.about-copy{grid-area:copy}
+.about-head .eyebrow{margin-bottom:18px}
+.about-head h1{margin:0;font-size:clamp(34px,4vw,62px);font-weight:350;line-height:1.18;letter-spacing:-.055em}
+.about-head h1 em{font-style:normal;color:var(--bronze-soft)}
+.about-name{display:inline-flex;align-items:center;gap:12px;margin:20px 0 0;font-size:17px;font-weight:500;letter-spacing:-.02em;line-height:1.4;color:var(--bronze-soft)}
+.about-name::before{content:"";width:26px;height:1px;background:var(--bronze);flex:0 0 auto}
+.about-name b{font-weight:500;color:var(--ivory-dim)}
+.about-copy p{margin:0 0 12px;font-size:15px;line-height:1.82;color:var(--ivory-dim);font-weight:350;max-width:660px}
+.about-facts{list-style:none;margin:22px 0 24px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:660px}
+.about-facts li{padding:16px 18px 16px 0;font-size:13px;line-height:1.6;color:var(--stone);font-weight:350}
 .about-facts li + li{border-left:1px solid var(--line);padding-left:18px}
-.about-facts b{display:block;margin-bottom:4px;font-size:13.5px;color:var(--ivory);font-weight:500;letter-spacing:-.02em}
+.about-facts b{display:block;margin-bottom:3px;font-size:13.5px;color:var(--ivory);font-weight:500;letter-spacing:-.02em}
 .about-contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .about-contact .phone{font-family:var(--serif);font-size:26px;letter-spacing:.02em;color:var(--ivory);margin-right:14px}
 .about-contact .phone:hover{color:var(--bronze-soft)}
@@ -442,7 +450,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
 @media(max-width:1180px){
   .nav{display:none}
   .models-grid{grid-template-columns:repeat(3,1fr);gap:20px}
-  .about-layout{grid-template-columns:280px 1fr;gap:48px}
+  .about-layout{grid-template-columns:280px minmax(0,1fr);column-gap:48px}
   .region-grid{grid-template-columns:repeat(3,1fr)}
   .region-card:nth-child(4){border-left:0;padding-left:0}
   .region-card:nth-child(4),.region-card:nth-child(5){border-top:1px solid var(--line)}
@@ -471,10 +479,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
   .quote-layout{grid-template-columns:1fr;gap:44px}
   .delivery-grid{grid-template-columns:1fr}
   .delivery-figure:nth-child(2){margin-top:0}
-  .about-layout{grid-template-columns:220px 1fr;gap:36px}
-  .about-facts{grid-template-columns:1fr;border-bottom:0}
-  .about-facts li{padding:12px 0;border-bottom:1px solid var(--line)}
-  .about-facts li + li{border-left:0;padding-left:0}
+  .about-layout{grid-template-columns:220px minmax(0,1fr);column-gap:36px}
   .footer-top{grid-template-columns:1fr 1fr;gap:32px}
   .footer-brand{grid-column:1/-1}
   .footer-bottom{display:block}
@@ -491,13 +496,13 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
   .head-tel{font-size:13px}
   .head-cta{display:none}
   .site-header.is-solid{background:rgba(14,14,16,.94)}
-  .hero{height:auto;min-height:88svh;padding-top:110px}
-  .hero-content{padding-bottom:72px}
-  .hero-eyebrow{font-size:10.5px;letter-spacing:.18em;margin-bottom:18px}
-  .hero h1{font-size:clamp(32px,9.4vw,42px);line-height:1.2}
-  .hero-sub{font-size:14px;margin-top:18px;line-height:1.7}
-  .hero-cta{margin-top:26px}
-  .hero-cta .btn{flex:1 1 100%;min-height:48px}
+  .hero{height:66svh;min-height:480px;max-height:640px}
+  .hero-content{padding-bottom:64px}
+  .hero-eyebrow{font-size:10.5px;letter-spacing:.18em;margin-bottom:16px}
+  .hero h2{font-size:clamp(24px,6.8vw,31px);line-height:1.24}
+  .hero-sub{font-size:13.5px;margin-top:14px;line-height:1.68}
+  .hero-cta{margin-top:22px}
+  .hero-cta .btn{flex:1 1 auto;min-height:46px;padding:11px 16px;font-size:13.5px}
   .hero-foot{flex-direction:column-reverse;align-items:flex-start;gap:12px;padding-bottom:22px}
   .hero-caption{font-size:12px}
   .hero-dots{gap:14px}
@@ -565,10 +570,22 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
   .process-grid{grid-template-columns:1fr}
   .process-step{border-left:0!important;border-top:1px solid var(--line)!important;padding:22px 0!important}
   .process-step:first-child{border-top:0!important}
-  .about-layout{grid-template-columns:1fr;gap:34px}
-  .about-portrait{max-width:260px}
-  .about-facts{margin:22px 0}
-  .about-contact .phone{font-size:24px;width:100%;margin-right:0}
+  .about-hero{display:block;min-height:0;padding:84px 0 38px}
+  .about-layout{grid-template-columns:120px minmax(0,1fr);grid-template-areas:"portrait head" "copy copy";column-gap:16px;row-gap:16px;align-items:start}
+  .about-portrait::before{inset:-8px 8px 8px -8px}
+  .about-head .eyebrow{margin-bottom:10px;font-size:10px;letter-spacing:.12em;gap:8px}
+  .about-head .eyebrow::before{width:18px}
+  .about-head h1{font-size:clamp(22px,6.2vw,26px);line-height:1.24;letter-spacing:-.045em}
+  .about-name{margin-top:10px;font-size:13px;gap:8px}
+  .about-name::before{width:14px}
+  .about-copy p{font-size:13.5px;line-height:1.72;margin-bottom:8px}
+  .about-facts{grid-template-columns:repeat(3,1fr);margin:14px 0 16px}
+  .about-facts li{padding:10px 8px 10px 0;font-size:11px;line-height:1.5}
+  .about-facts li + li{border-left:1px solid var(--line);padding-left:10px}
+  .about-facts b{font-size:11.5px;margin-bottom:2px;letter-spacing:-.03em}
+  .about-contact{gap:8px}
+  .about-contact .phone{font-size:20px;width:100%;margin:0 0 2px}
+  .about-contact .btn{flex:1 1 0;min-height:44px;padding:10px 6px;font-size:12.5px}
   .region-grid{grid-template-columns:1fr;border:none}
   .region-card{border-left:0;border-top:1px solid var(--line);padding:18px 0!important}
   .region-card:last-child{border-bottom:1px solid var(--line)}
@@ -590,7 +607,9 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
   .mobile-bar .btn{min-height:46px;padding:9px 6px;font-size:13px}
 }
 @media(max-width:380px){
-  .hero h1{font-size:30px}
+  .hero h2{font-size:23px}
+  .about-layout{grid-template-columns:104px minmax(0,1fr);column-gap:12px}
+  .about-head h1{font-size:21px}
   .model-media{flex-basis:38%}
   .model-body{padding:12px 12px 10px}
   .model-body h3{font-size:15.5px}
@@ -695,50 +714,18 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
 <main id="home">
 
 
-  <!-- ── HERO ── -->
-  <section class="hero" aria-label="현대자동차 이동현 카마스터 소개">
-    <div class="hero-slides" aria-hidden="true">
-      <figure class="hero-slide is-active" data-caption="싼타페 · 패밀리 SUV">
-        <img src="assets/santafe.jpg" alt="" fetchpriority="high" width="1905" height="859">
-      </figure>
-      <figure class="hero-slide" data-caption="더 뉴 싼타페 · 신형 SUV">
-        <img src="assets/hero-new-santafe.jpg" alt="" loading="lazy" width="1680" height="831">
-      </figure>
-      <figure class="hero-slide" data-caption="더 뉴 그랜저 · 프리미엄 세단">
-        <img src="assets/hero-grandeur.jpg" alt="" loading="lazy" width="1680" height="831">
-      </figure>
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="shell hero-content">
-      <p class="hero-eyebrow">구미·대구·경북 · 현대자동차 이동현 카마스터</p>
-      <h1>좋은 차는<br><em>정직한 카마스터</em>에게<br>시작됩니다.</h1>
-      <p class="hero-sub">구미·대구·경북 신차 견적부터 출고 당일 검수, 타시는 내내 든든한 사후관리까지 이동현 카마스터가 직접 책임지고 안내해 드립니다.</p>
-      <div class="hero-cta">
-        <a class="btn bronze" href="#models">신차 라인업 보기</a>
-        <a class="btn outline" href="#quote">1:1 상담하기</a>
-      </div>
-    </div>
-    <div class="hero-foot">
-      <p class="hero-caption" id="hero-caption" aria-live="polite">싼타페 · 패밀리 SUV</p>
-      <div class="hero-dots" role="group" aria-label="히어로 이미지 선택">
-        <button class="hero-dot is-active" type="button" aria-current="true" aria-label="1번 이미지: 싼타페 MX5"><i aria-hidden="true"></i>01</button>
-        <button class="hero-dot" type="button" aria-current="false" aria-label="2번 이미지: 더 뉴 싼타페"><i aria-hidden="true"></i>02</button>
-        <button class="hero-dot" type="button" aria-current="false" aria-label="3번 이미지: 더 뉴 그랜저"><i aria-hidden="true"></i>03</button>
-      </div>
-    </div>
-    <span class="hero-scroll" aria-hidden="true">SCROLL</span>
-  </section>
-
-  <!-- ── ABOUT ── -->
-  <section class="section section--soft" id="about">
+  <!-- ── ABOUT HERO (첫 화면) ── -->
+  <section class="about-hero" id="about" aria-label="현대자동차 이동현 카마스터 소개">
     <div class="shell about-layout">
-      <div class="about-portrait reveal">
-        <img src="assets/donghyun.webp" alt="현대자동차 이동현 카마스터" width="1086" height="1448" loading="lazy">
+      <div class="about-portrait">
+        <img src="assets/donghyun.webp" alt="현대자동차 이동현 카마스터" width="1086" height="1448" fetchpriority="high">
       </div>
-      <div class="about-copy reveal reveal-d1">
-        <p class="eyebrow">Carmaster</p>
-        <p class="sign">Hyundai Motor · Mobile 010-3962-8008</p>
-        <h2>현대자동차<br>이동현 카마스터</h2>
+      <div class="about-head">
+        <p class="eyebrow">Carmaster · 구미·대구·경북</p>
+        <h1>좋은 차는 <em>정직한 카마스터</em>에게 시작됩니다.</h1>
+        <p class="about-name"><b>현대자동차</b> 이동현 카마스터</p>
+      </div>
+      <div class="about-copy">
         <p>안녕하세요, 현대자동차 이동현 카마스터입니다. 아직 고민 중이셔도 괜찮아요. 구미·대구·경북 어디든 전화·카톡·방문으로 편하게 상담해 드릴게요.</p>
         <p>신차 현금·할부는 물론 현대캐피탈 장기렌트·리스까지 한 사람이 끝까지 안내합니다. 견적만 비교해 보셔도 괜찮아요.</p>
         <ul class="about-facts">
@@ -754,6 +741,40 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- ── SHOWROOM BANNER ── -->
+  <section class="hero" aria-label="현대자동차·제네시스 쇼룸">
+    <div class="hero-slides" aria-hidden="true">
+      <figure class="hero-slide is-active" data-caption="싼타페 · 패밀리 SUV">
+        <img src="assets/santafe.jpg" alt="" fetchpriority="high" width="1905" height="859">
+      </figure>
+      <figure class="hero-slide" data-caption="더 뉴 싼타페 · 신형 SUV">
+        <img src="assets/hero-new-santafe.jpg" alt="" loading="lazy" width="1680" height="831">
+      </figure>
+      <figure class="hero-slide" data-caption="더 뉴 그랜저 · 프리미엄 세단">
+        <img src="assets/hero-grandeur.jpg" alt="" loading="lazy" width="1680" height="831">
+      </figure>
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="shell hero-content">
+      <p class="hero-eyebrow">HYUNDAI · GENESIS SHOWROOM</p>
+      <h2>구미·대구·경북 신차 견적부터 출고,<br><em>평생 사후관리</em>까지</h2>
+      <p class="hero-sub">더 뉴 싼타페, 그랜저, 팰리세이드 등 인기 신차를 공식 이미지로 먼저 만나보세요. 차종별 공식 시작 가격은 아래 라인업에서 확인하실 수 있습니다.</p>
+      <div class="hero-cta">
+        <a class="btn bronze" href="#models">신차 라인업 보기</a>
+        <a class="btn outline" href="#quote">1:1 상담하기</a>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <p class="hero-caption" id="hero-caption" aria-live="polite">싼타페 · 패밀리 SUV</p>
+      <div class="hero-dots" role="group" aria-label="히어로 이미지 선택">
+        <button class="hero-dot is-active" type="button" aria-current="true" aria-label="1번 이미지: 싼타페 MX5"><i aria-hidden="true"></i>01</button>
+        <button class="hero-dot" type="button" aria-current="false" aria-label="2번 이미지: 더 뉴 싼타페"><i aria-hidden="true"></i>02</button>
+        <button class="hero-dot" type="button" aria-current="false" aria-label="3번 이미지: 더 뉴 그랜저"><i aria-hidden="true"></i>03</button>
+      </div>
+    </div>
+    <span class="hero-scroll" aria-hidden="true">SCROLL</span>
   </section>
 
   <!-- ── SHOWROOM ── -->
@@ -1953,17 +1974,8 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
 
   /* ── header ── */
   var header = document.getElementById('site-header');
-  var heroContent = document.querySelector('.hero-content');
   function onScroll(){
     header.classList.toggle('is-solid', window.scrollY > 24);
-    if (heroContent && !reduceMotion){
-      var y = window.scrollY;
-      var h = window.innerHeight || 800;
-      if (y < h){
-        heroContent.style.transform = 'translate3d(0,' + (y * 0.1).toFixed(1) + 'px,0)';
-        heroContent.style.opacity = String(Math.max(0, 1 - y / (h * 0.72)));
-      }
-    }
   }
   var ticking = false;
   window.addEventListener('scroll', function(){

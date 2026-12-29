@@ -603,7 +603,8 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
   .faq-item p{padding-right:0;font-size:13.5px;margin-bottom:22px}
   .footer{padding:48px 0 104px}
   .footer-top{grid-template-columns:1fr;gap:28px}
-  .mobile-bar{display:grid;position:fixed;bottom:0;left:0;right:0;z-index:45;grid-template-columns:1fr 1fr 1.15fr;gap:7px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(14,14,16,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .mobile-bar{display:grid;position:fixed;bottom:0;left:0;right:0;z-index:45;grid-template-columns:1fr 1fr 1.15fr;gap:7px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(14,14,16,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);transition:opacity .28s ease,transform .28s ease}
+  .mobile-bar.is-bar-hidden{opacity:0;transform:translateY(100%);pointer-events:none}
   .mobile-bar .btn{min-height:46px;padding:9px 6px;font-size:13px}
 }
 @media(max-width:380px){
@@ -726,8 +727,9 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
         <p class="about-name"><b>현대자동차</b> 이동현 카마스터</p>
       </div>
       <div class="about-copy">
-        <p>안녕하세요, 현대자동차 이동현 카마스터입니다. 아직 고민 중이셔도 괜찮아요. 구미·대구·경북 어디든 전화·카톡·방문으로 편하게 상담해 드릴게요.</p>
-        <p>신차 현금·할부는 물론 현대캐피탈 장기렌트·리스까지 한 사람이 끝까지 안내합니다. 견적만 비교해 보셔도 괜찮아요.</p>
+        <p>안녕하세요, 현대자동차 이동현 카마스터입니다.</p>
+        <p>구미·대구·경북을 포함한 전국에서 신차 상담을 받으실 수 있어요.</p>
+        <p>관심 차종과 트림, 견적이 궁금하시면 전화·문자·카카오톡으로 편하게 문의해 주세요.</p>
         <ul class="about-facts">
           <li><b>구미·대구·경북 전역</b>방문 · 비대면 상담</li>
           <li><b>현대캐피탈 금융</b>장기렌트 · 리스</li>
@@ -1953,7 +1955,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
   </div>
 </footer>
 
-<div class="mobile-bar" aria-label="빠른 상담">
+<div class="mobile-bar is-bar-hidden" aria-label="빠른 상담" aria-hidden="true">
   <a class="btn bronze" href="tel:01039628008">전화 상담</a>
   <a class="btn outline" href="sms:01039628008">문자 문의</a>
   <a class="btn kakao" href="https://open.kakao.com/o/s25ZG91i" target="_blank" rel="noopener noreferrer">카카오톡 상담</a>
@@ -1984,6 +1986,37 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
     window.requestAnimationFrame(function(){ onScroll(); ticking = false; });
   }, {passive: true});
   onScroll();
+
+  /* ── mobile bar: #about 버튼이 보이는 동안 숨기고, 벗어나면 나타남 ── */
+  var mobileBar = document.querySelector('.mobile-bar');
+  var aboutContact = document.querySelector('#about .about-contact');
+  if (mobileBar && aboutContact){
+    var setBarHidden = function(hidden){
+      mobileBar.classList.toggle('is-bar-hidden', hidden);
+      if (hidden) mobileBar.setAttribute('aria-hidden', 'true');
+      else mobileBar.removeAttribute('aria-hidden');
+    };
+    if ('IntersectionObserver' in window){
+      var barIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){ setBarHidden(entry.isIntersecting); });
+      });
+      barIO.observe(aboutContact);
+    } else {
+      var checkBar = function(){
+        var rect = aboutContact.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        setBarHidden(rect.bottom > 0 && rect.top < vh);
+      };
+      var barTicking = false;
+      window.addEventListener('scroll', function(){
+        if (barTicking) return;
+        barTicking = true;
+        window.requestAnimationFrame(function(){ checkBar(); barTicking = false; });
+      }, {passive: true});
+      window.addEventListener('resize', checkBar);
+      checkBar();
+    }
+  }
 
   /* ── hero slides ── */
   var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-slide'));
@@ -2125,6 +2158,25 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
     if (filmClose) filmClose.addEventListener('click', closeFilm);
   }
 
+  /* ── Google Ads conversion events (AW-18020156944) ── */
+  var ADS_SEND_TO = 'AW-18020156944/zfKiCPyKr9cdEJCM15BD';
+  function trackContact(eventName){
+    try {
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', eventName);
+      window.gtag('event', 'conversion', {send_to: ADS_SEND_TO, value: 1.0, currency: 'KRW'});
+    } catch (err) {}
+  }
+  document.addEventListener('click', function(e){
+    var el = e.target;
+    while (el && el !== document && !(el.tagName && el.tagName.toLowerCase() === 'a')) el = el.parentNode;
+    if (!el || el === document) return;
+    var href = el.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) trackContact('contact_call');
+    else if (href.indexOf('sms:') === 0) trackContact('contact_sms');
+    else if (href.indexOf('open.kakao.com') !== -1) trackContact('contact_kakao');
+  }, true);
+
   /* ── quote form (SMS + clipboard fallback) ── */
   var quoteForm = document.getElementById('quote-form');
   var feedback = document.getElementById('feedback');
@@ -2164,6 +2216,7 @@ h2.sec-title{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:400;line-heig
 
   quoteForm.addEventListener('submit', function(e){
     e.preventDefault();
+    trackContact('generate_lead');
     var val = function(id){ return document.getElementById(id).value.trim(); };
     var purchaseVal = val('purchase') || '미정 / 비교 상담';
     var msg = '안녕하세요, 이동현 카마스터님. 홈페이지에서 신차 상담 문의드립니다.\n\n관심 차종: ' + val('model') + '\n거주 지역: ' + val('area') + '\n구매 방식: ' + purchaseVal + '\n구매 시기: ' + val('timing') + (val('message') ? '\n추가 문의: ' + val('message') : '');
